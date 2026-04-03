@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEVITH // NOVA-CORE v25.0_PRO</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+</head>
+<body class="engine-active">
+    <video id="rawStream" style="display:none;" autoplay playsinline></video>
+
+    <div class="prime-shell">
+        <aside class="intel-spine">
+            <div class="logo-cluster"><h1>AEVITH</h1></div>
+            <div class="auth-details">
+                <p>STATUS: PRO-PRODUCTION</p>
+                <p>OP_ID: 93421-P</p>
+                <p>SESSION_ID: AE8902-Z</p>
+            </div>
+            <div class="gate-control">
+                <label>AUTO_INTERDICTION</label>
+                <input type="checkbox" id="gate-toggle" checked>
+            </div>
+            <button id="start-btn" class="action-btn" style="margin-top:20px;">INITIATE_SCAN</button>
+            <button id="enroll-btn" class="action-btn" style="margin-top:10px; border-color: #ffaa00;">ENROLL_IDENTITY</button>
+        </aside>
+
+        <main class="mission-control">
+            <header class="mission-header">
+                <div class="glitch-title">REAL_TIME_rPPG_ANALYSIS</div>
+                <div class="system-pings"><span>HEARTBEAT: ACTIVE | rPPG: ON</span></div>
+            </header>
+
+            <section class="strip-metrics">
+                <div class="strip-card neon-border">
+                    <label>PULSE_COHERENCE</label>
+                    <div class="val" id="pulse-val">0.0 BPM</div>
+                    <div class="sub-val" id="var-val">AVERAGE_VARIABILITY: -- ms</div>
+                </div>
+                <div class="strip-card danger-border">
+                    <label>SYNTHETIC_STRESS</label>
+                    <div class="val" id="anomaly-val">0.00%</div>
+                    <div class="sub-val">TREND: STABLE</div>
+                </div>
+                <div class="strip-card status-card">
+                    <label>STATUS</label>
+                    <div class="val" id="status-text">SYSTEM_READY</div>
+                </div>
+            </section>
+
+            <section class="intel-stage">
+                <div class="stage-cell main-vis">
+                    <div class="cell-label">rPPG_BLOOD_FLOW_HEATMAP</div>
+                    <div class="humanoid-wrap">
+                        <canvas id="bloodFlowCanvas"></canvas>
+                        <div class="intensity-legend"></div>
+                    </div>
+                </div>
+
+                <div class="right-flank">
+                    <div class="cell health-panel">
+                        <div class="cell-label">SYSTEM_HEALTH</div>
+                        <div class="health-row">MEMORY: 98% <div class="bar"><div class="fill" style="width:98%"></div></div></div>
+                        <div class="health-row">CPU: 12% <div class="bar"><div class="fill" style="width:12%"></div></div></div>
+                        <div class="health-row">IDENTITY: <span id="id-name">UNVERIFIED</span></div>
+                    </div>
+                    <div class="cell osc-panel">
+                        <div class="cell-label">BIOMETRIC_PULSE_OSCILLATION</div>
+                        <canvas id="heartbeatChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

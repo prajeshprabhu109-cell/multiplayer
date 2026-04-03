@@ -1,0 +1,41 @@
+:root {
+    --bg: #020305;
+    --accent: #00f2ff;
+    --danger: #ff004c;
+    --glass: rgba(10, 15, 20, 0.98);
+    --border: rgba(0, 242, 255, 0.15);
+}
+
+body { background: var(--bg); color: #fff; font-family: 'JetBrains Mono', monospace; margin: 0; overflow: hidden; }
+.prime-shell { display: flex; height: 100vh; padding: 15px; gap: 15px; box-sizing: border-box; }
+
+/* Side Intel Spine */
+.intel-spine { width: 280px; background: var(--glass); border: 1px solid var(--border); padding: 25px; display: flex; flex-direction: column; border-radius: 12px; }
+.auth-details { font-size: 0.6rem; color: #888; line-height: 1.8; margin-top: 20px; }
+
+/* Main Stage */
+.mission-control { flex: 1; display: flex; flex-direction: column; gap: 15px; }
+.intel-stage { display: grid; grid-template-columns: 2.5fr 1fr; gap: 15px; flex: 1; min-height: 0; }
+.stage-cell { background: var(--glass); border: 1px solid var(--border); border-radius: 12px; padding: 20px; position: relative; overflow: hidden; }
+
+/* Forensic Stage Layout */
+.humanoid-wrap {
+    position: relative; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; background: #000;
+}
+#bloodFlowCanvas { width: 100% !important; height: 100% !important; object-fit: cover; z-index: 1; border-radius: 8px; filter: contrast(1.1) brightness(1.1); }
+
+/* Scanline Animation (Enterprise Requirement) */
+.humanoid-wrap::after {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 242, 255, 0.05) 50%);
+    background-size: 100% 4px; pointer-events: none; z-index: 10; animation: scan 6s linear infinite;
+}
+@keyframes scan { 0% { opacity: 0.2; } 50% { opacity: 0.6; } 100% { opacity: 0.2; } }
+
+/* Metrics */
+.strip-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.strip-card { background: var(--glass); border: 1px solid var(--border); padding: 20px; border-radius: 8px; }
+.val { font-size: 2.4rem; color: var(--accent); text-shadow: 0 0 20px var(--accent); }
+
+/* Threat Alert */
+.threat-active .stage-cell { border-color: var(--danger); box-shadow: inset 0 0 50px rgba(255, 0, 76, 0.2); }
